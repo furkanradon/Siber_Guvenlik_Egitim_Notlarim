@@ -1,0 +1,90 @@
+ARP Poisoning (ARP Spoofing) Nedir?
+ARP Poisoning, yerel ağ (LAN) üzerinde gerçekleştirilen bir siber saldırı türüdür. Bu saldırıda saldırgan, ağdaki cihazların ARP tablolarına sahte IP-MAC adres eşleşmeleri göndererek cihazların yanlış MAC adresini kullanmasını sağlamaya çalışır.
+
+Bu saldırı sonucunda ağ trafiği saldırganın cihazı üzerinden geçebilir.
+
+1. ARP Poisoning Nasıl Çalışır?
+Normal bir ağ iletişiminde:
+
+Bilgisayar A, Bilgisayar B'nin IP adresini bilir.
+
+ARP Request göndererek Bilgisayar B'nin MAC adresini öğrenir.
+
+Bilgisayar B, gerçek MAC adresini ARP Reply ile bildirir.
+
+Bilgisayar A, doğru IP-MAC eşleşmesini ARP Cache tablosuna kaydeder.
+
+ARP Poisoning saldırısında ise saldırgan sahte ARP mesajları göndererek bu eşleşmeyi manipüle etmeye çalışır.
+
+What is ARP? Detect spoofing and secure Wi-fi using VPNs
+ 
+2. ARP Poisoning Saldırısının Amaçları
+Man-in-the-Middle (MITM): İki cihaz arasındaki ağ trafiğini araya girerek izlemeye çalışmak.
+
+Packet Sniffing: Ağ üzerinden geçen paketleri analiz etmek.
+
+Session Hijacking: Oturum bilgilerinin ele geçirilmesini hedeflemek.
+
+Denial of Service (DoS): Ağ iletişimini bozmak veya kesintiye uğratmak.
+
+3. ARP Poisoning Nasıl Gerçekleştirilir?
+Saldırının temel mantığı şu şekildedir:
+
+Saldırgan, yerel ağdaki cihazları ve IP adreslerini belirler.
+
+Hedef cihazların ARP tablolarındaki eşleşmeleri manipüle etmeye çalışır.
+
+Sahte ARP mesajları aracılığıyla kendi MAC adresini başka bir IP adresiyle ilişkilendirmeye çalışır.
+
+Hedef cihazlar yanlış MAC adresini kullanabilir.
+
+Ağ trafiği saldırganın cihazına yönlenebilir.
+
+Bu teknik, özellikle aynı yerel ağdaki cihazları hedef alır.
+
+4. ARP Poisoning Nasıl Tespit Edilir?
+Windows üzerinde ARP tablosunu görüntülemek için:
+
+
+bash
+arp -a
+Linux üzerinde:
+
+
+bash
+ip neigh show
+Kontrol edilmesi gereken şüpheli durumlar:
+
+Aynı IP adresinin farklı MAC adresleriyle görünmesi.
+
+Ağ geçidinin MAC adresinin beklenmedik şekilde değişmesi.
+
+Sık tekrarlanan veya olağandışı ARP yanıtları.
+
+5. ARP Poisoning'den Nasıl Korunulur?
+Dynamic ARP Inspection (DAI) kullanmak.
+
+DHCP Snooping etkinleştirmek.
+
+Ağ trafiğini düzenli olarak izlemek.
+
+Kritik ağ cihazlarında uygun statik ARP kayıtları kullanmak.
+
+HTTPS ve SSH gibi şifreli protokolleri tercih etmek.
+
+Switch güvenlik yapılandırmalarını güçlendirmek.
+
+6. ARP Poisoning ve MITM İlişkisi
+ARP Poisoning, Man-in-the-Middle saldırısı gerçekleştirmek için kullanılabilen yöntemlerden biridir.
+
+What Is a Man-in-the-Middle Attack? | Akamai
+ 
+Önemli fark:
+
+ARP Poisoning: IP-MAC eşleşmelerini manipüle etme tekniğidir.
+
+MITM: İki taraf arasındaki iletişime araya girme saldırısıdır.
+
+Sonuç: ARP Poisoning, ARP protokolünün kimlik doğrulama eksikliğinden yararlanan bir ağ saldırısıdır. Ağ güvenliği ve siber güvenlik alanında bilinmesi gereken önemli saldırı tekniklerinden biridir.
+
+Not: Bu konuyu öğrenirken yalnızca kendi laboratuvar ortamında veya açıkça izin verilen ağlarda test yapmalısın.
