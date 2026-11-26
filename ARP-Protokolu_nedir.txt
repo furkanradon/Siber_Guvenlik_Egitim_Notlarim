@@ -1,0 +1,71 @@
+ARP (Address Resolution Protocol) Nedir?
+ARP Nedir?
+
+ARP (Address Resolution Protocol), yerel ağlarda (LAN) IP adreslerini MAC adreslerine eşleştirmek için kullanılan bir ağ protokolüdür.
+
+Bir cihaz, aynı yerel ağdaki başka bir cihazla iletişim kurmak istediğinde hedef cihazın IP adresini bilir. Ancak Ethernet üzerinden veri gönderebilmesi için hedef cihazın MAC adresine ihtiyaç duyar.
+
+ARP protokolü, bilinen bir IP adresine karşılık gelen MAC adresini bulmayı sağlar.
+
+ARP Nasıl Çalışır?
+
+ARP protokolünün çalışma mantığı iki temel mesaj üzerinden gerçekleşir:
+
+ARP Request: Hedef IP adresine sahip cihazın MAC adresini öğrenmek için gönderilen istektir.
+ARP Reply: Hedef cihazın kendi MAC adresini bildirdiği cevaptır.
+Çalışma Aşamaları
+Gönderen cihaz, iletişim kurmak istediği hedefin IP adresini belirler.
+Hedef IP adresinin MAC adresi ARP Cache tablosunda aranır.
+MAC adresi bulunamazsa ARP Request paketi oluşturulur.
+ARP Request paketi yerel ağa Broadcast olarak gönderilir.
+Hedef IP adresine sahip cihaz, ARP Reply paketiyle kendi MAC adresini gönderir.
+Gönderen cihaz, öğrendiği IP-MAC eşleşmesini ARP Cache tablosuna kaydeder.
+Veri, hedef cihazın MAC adresi kullanılarak gönderilir.
+ARP Cache Nedir?
+
+ARP Cache, cihazların daha önce öğrendiği IP ve MAC adresi eşleşmelerini geçici olarak sakladığı tablodur.
+
+Bu tablo sayesinde cihazlar, aynı IP adresi için sürekli ARP Request göndermek zorunda kalmaz.
+
+Örnek:
+
+IP Address	MAC Address
+192.168.1.1	AA:BB:CC:DD:EE:01
+192.168.1.10	AA:BB:CC:DD:EE:02
+192.168.1.20	AA:BB:CC:DD:EE:03
+ARP Hangi Katmanda Çalışır?
+
+ARP, OSI modelinde Layer 2 (Data Link) ve Layer 3 (Network) arasında işlev gören bir protokoldür.
+
+Layer 2: MAC adresleri üzerinden iletişim sağlanır.
+Layer 3: IP adresleri kullanılır.
+ARP: IP adresi ile MAC adresi arasındaki eşleşmeyi sağlar.
+ARP Güvenliği
+
+ARP protokolünün önemli güvenlik risklerinden biri ARP Spoofing (ARP Poisoning) saldırısıdır.
+
+ARP protokolünde yerleşik bir kimlik doğrulama mekanizması bulunmadığından, saldırgan sahte ARP mesajları göndererek ağdaki IP-MAC eşleşmelerini değiştirmeye çalışabilir.
+
+Bu saldırı sonucunda:
+
+Man-in-the-Middle (MITM) saldırıları gerçekleştirilebilir.
+Ağ trafiği izinsiz şekilde yönlendirilebilir.
+Ağ iletişimi kesintiye uğratılabilir.
+ARP Tablosunu Görüntüleme
+
+Windows:
+
+bash
+arp -a
+
+
+Linux:
+
+bash
+ip neigh show
+
+Sonuç
+
+ARP (Address Resolution Protocol), yerel ağlarda IP adreslerinin MAC adreslerine dönüştürülmesini sağlayan temel bir ağ protokolüdür. Cihazların aynı ağ içerisindeki diğer cihazlarla Ethernet üzerinden iletişim kurabilmesi için gerekli MAC adresi bilgisini elde etmesini sağlar.
+
+Keywords: ARP Networking TCP/IP MAC Address IP Address Network Protocols
